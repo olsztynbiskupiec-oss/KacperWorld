@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="KacperWorld — mój kawałek internetu. Vlogi, codzienne chwile i projekty.">
+  <title>KacperWorld — oficjalna wizytówka</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --panel: rgba(18, 26, 45, .78);
+      --text: #f4f7ff;
+      --muted: #a7b2c9;
+      --blue: #70a7ff;
+      --cyan: #66e4e6;
+      --line: rgba(173, 198, 255, .16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 8%, rgba(52, 104, 210, .24), transparent 34rem),
+        radial-gradient(ellipse at 90% 30%, rgba(44, 192, 205, .13), transparent 28rem),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 25px 0; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:850; letter-spacing:.08em; }
+    .brand-mark {
+      display:grid; place-items:center; width:38px; height:38px; border-radius:12px;
+      color:#07101c; font-weight:950; font-size:18px;
+      background:linear-gradient(135deg,var(--cyan),var(--blue));
+      box-shadow:0 6px 26px rgba(91,177,255,.25);
+    }
+    .nav-link { color:var(--muted); font-size:14px; transition:color .2s; }
+    .nav-link:hover { color:white; }
+    .hero { min-height:610px; display:grid; align-items:center; padding:60px 0 90px; }
+    .hero-inner { max-width:790px; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:9px; padding:8px 13px;
+      border:1px solid var(--line); border-radius:999px; background:rgba(17,29,51,.55);
+      color:#c8d8f8; font-size:12px; letter-spacing:.13em; text-transform:uppercase;
+    }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 13px var(--cyan); }
+    h1 { margin:25px 0 18px; font-size:clamp(54px, 10vw, 104px); line-height:.94; letter-spacing:-.075em; font-weight:900; }
+    .gradient { color:transparent; background:linear-gradient(100deg,#fff 5%,#8db8ff 48%,#73e8e4 100%); background-clip:text; -webkit-background-clip:text; }
+    .lead { max-width:610px; color:var(--muted); font-size:clamp(17px,2.2vw,20px); line-height:1.75; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:32px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 20px; border-radius:13px; font-size:14px; font-weight:750; transition:transform .2s, box-shadow .2s, border-color .2s; }
+    .btn:hover { transform:translateY(-3px); }
+    .primary { color:#07101c; background:linear-gradient(110deg,var(--cyan),#8db7ff); box-shadow:0 12px 32px rgba(83,166,235,.2); }
+    .secondary { border:1px solid var(--line); background:rgba(18,26,45,.55); color:#e4edff; }
+    section { padding:34px 0 74px; }
+    .section-label { color:var(--cyan); font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    h2 { margin:12px 0 12px; font-size:clamp(29px,5vw,43px); letter-spacing:-.045em; }
+    .section-intro { max-width:620px; color:var(--muted); line-height:1.75; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:30px; }
+    .card { min-height:190px; padding:24px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(145deg,rgba(22,34,58,.85),rgba(12,18,32,.78)); box-shadow:0 18px 50px rgba(0,0,0,.12); }
+    .card-icon { width:43px; height:43px; display:grid; place-items:center; border-radius:13px; background:rgba(109,172,255,.12); color:#9cc8ff; font-size:20px; }
+    .card h3 { margin:19px 0 8px; font-size:18px; }
+    .card p { margin:0; color:var(--muted); font-size:14px; line-height:1.7; }
+    .social-panel { display:flex; align-items:center; justify-content:space-between; gap:25px; padding:30px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(110deg,rgba(34,66,111,.42),rgba(19,43,59,.42)); }
+    .social-panel p { margin:8px 0 0; color:var(--muted); line-height:1.65; }
+    .kick { white-space:nowrap; }
+    footer { padding:28px 0 36px; border-top:1px solid var(--line); color:#8492ac; font-size:13px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    @media (max-width:760px) {
+      .hero { min-height:540px; padding-top:45px; }
+      .cards { grid-template-columns:1fr; }
+      .card { min-height:unset; }
+      .social-panel { align-items:flex-start; flex-direction:column; }
+      .nav-link { display:none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav class="nav" aria-label="Nawigacja główna">
+      <a class="brand" href="#top" aria-label="KacperWorld — strona główna">
+        <span class="brand-mark">K</span><span>KACPERWORLD</span>
+      </a>
+      <a class="nav-link" href="#o-mnie">O mnie</a>
+      <a class="nav-link" href="#co-robie">Co robię</a>
+      <a class="nav-link" href="#sociale">Social media</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-inner">
+        <div class="eyebrow"><span class="dot"></span> Witaj w moim świecie</div>
+        <h1><span class="gradient">KACPER</span><br>WORLD<span class="gradient">.</span></h1>
+        <p class="lead">Mój kawałek internetu. Vlogi, codzienne chwile, ciekawe pomysły i projekty — wszystko w jednym miejscu.</p>
+        <div class="actions">
+          <a class="btn primary" href="#o-mnie">Poznaj KacperWorld <span aria-hidden="true">↘</span></a>
+          <a class="btn secondary" href="https://kick.com/kacperworld" target="_blank" rel="noopener noreferrer">Odwiedź mój Kick <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="o-mnie">
+      <div class="section-label">Kilka słów o mnie</div>
+      <h2>To jest KacperWorld.</h2>
+      <p class="section-intro">Cześć! Miło, że tu jesteś. KacperWorld to moje miejsce w sieci, w którym chcę dzielić się vlogami, codziennością i rzeczami, które mnie ciekawią. Rozgość się!</p>
+    </section>
+
+    <section class="wrap" id="co-robie">
+      <div class="section-label">Co znajdziesz na stronie</div>
+      <h2>Trochę różnych rzeczy.</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">▶</div>
+          <h3>Vlogi</h3>
+          <p>Relacje z dnia, małe przygody i chwile, którymi warto się podzielić.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">✦</div>
+          <h3>Pomysły</h3>
+          <p>Nowe zajawki, ciekawe odkrycia i rzeczy, które akurat tworzę.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">⌘</div>
+          <h3>Projekty</h3>
+          <p>Technologia, eksperymenty i moje własne internetowe projekty.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="sociale">
+      <div class="social-panel">
+        <div>
+          <div class="section-label">Bądźmy w kontakcie</div>
+          <h2>Widzimy się w sieci!</h2>
+          <p>Wpadaj na mój profil i sprawdzaj, co nowego pojawi się w KacperWorld.</p>
+        </div>
+        <a class="btn primary kick" href="https://kick.com/kacperworld" target="_blank" rel="noopener noreferrer">Kick: @kacperworld <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> KacperWorld. Wszystkie prawa zastrzeżone.</span>
+      <span>Stworzone z ✦</span>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
